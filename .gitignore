@@ -1,0 +1,15 @@
+# Virtual environments & Python cache
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Datasets & large archives (>100MB GitHub limit / raw data)
+dataset/
+dataset_safe/
+dataset_safe.zip
+validator_dataset/
+results/class_aware_yolo11n/data/
+
+# Large video recordings (>100MB GitHub limit)
+*.mp4

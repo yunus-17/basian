@@ -1,0 +1,233 @@
+chrom(venv) PS D:\Gallstone_YOLO11_Project> cd scripts
+(venv) PS D:\Gallstone_YOLO11_Project\scripts> python predict.py
+
+image 1/1 D:\Gallstone_YOLO11_Project\dataset\test\Adenomyomatosis\g1 (5).jpg: 224x224 Adenomyomatosis 1.00, Polyps 0.00, Cholecystitis 0.00, Perforation 0.00, Carcinoma 0.00, 181.5ms
+Speed: 53.6ms preprocess, 181.5ms inference, 0.2ms postprocess per image at shape (1, 3, 224, 224)
+Results saved to D:\Gallstone_YOLO11_Project\scripts\runs\classify\predict-7
+==================================================
+Predicted Disease : Adenomyomatosis
+Confidence        : 100.00%
+
+Class Probabilities
+--------------------------------------------------
+Adenomyomatosis           : 100.00%
+Carcinoma                 : 0.00%
+Cholecystitis             : 0.00%
+Gallstones                : 0.00%
+Perforation               : 0.00%
+Polyps                    : 0.00%
+Wall_Thickening           : 0.00%
+==================================================
+(venv) PS D:\Gallstone_YOLO11_Project\scripts> python bayesian_optimization.py
+  File "D:\Gallstone_YOLO11_Project\scripts\bayesian_optimization.py", line 18
+    data=r"D:\Gallstone_YOLO11_Project\dacd
+         ^
+SyntaxError: unterminated string literal (detected at line 18)
+(venv) PS D:\Gallstone_YOLO11_Project\scripts> python bayesian_optimization.py
+[I 2026-07-20 10:41:25,126] A new study created in memory with name: no-name-84dc443d-015f-4192-9067-79202bcc4f89
+New https://pypi.org/project/ultralytics/8.4.102 available  Update with 'pip install -U ultralytics'
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+engine\trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=D:\Gallstone_YOLO11_Project\dataset, degrees=0.0, deterministic=True, device=, dfl=1.5, dis=6.0, distill_model=None, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=1, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=224, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=7.49166164968251e-05, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolo11n-cls.pt, momentum=0.8967182231636149, mosaic=1.0, multi_scale=0.0, name=trial_0-4, nbs=64, nms=False, opset=None, optimize=False, optimizer=SGD, overlap_mask=True, patience=100, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=D:\Gallstone_YOLO11_Project\results, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=D:\Gallstone_YOLO11_Project\results\trial_0-4, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=classify, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.00039701764916965135, workers=8, workspace=None
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+Overriding model.yaml nc=80 with nc=7
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+  9                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+ 10                  -1  1    339207  ultralytics.nn.modules.head.Classify         [256, 7]                      
+YOLO11n-cls summary: 86 layers, 1,540,071 parameters, 1,540,071 gradients, 3.3 GFLOPs
+Transferred 234/236 items from pretrained weights
+train: Fast image access  (ping: 0.70.1 ms, read: 101.26.4 MB/s, size: 147.4 KB)
+train: Scanning D:\Gallstone_YOLO11_Project\dataset\train... 5807 images, 0 corrupt: 100% ━━━━━━━━━━━━ 5807/5807  0.0s
+val: Fast image access  (ping: 0.60.1 ms, read: 120.527.3 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+optimizer: SGD(lr=7.49166164968251e-05, momentum=0.8967182231636149) with parameter groups 39 weight(decay=0.0), 40 weight(decay=0.00039701764916965135), 40 bias(decay=0.0)
+Image sizes 224 train, 224 val
+Using 0 dataloader workers
+Logging results to D:\Gallstone_YOLO11_Project\results\trial_0-4
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem       loss  Instances       Size
+        1/1         0G      1.935         15        224: 100% ━━━━━━━━━━━━ 363/363 1.4s/it 8:22
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 39/39 2.0s/it 1:20
+                   all      0.284      0.848
+
+1 epochs completed in 0.163 hours.
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_0-4\weights\last.pt, 3.2MB
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_0-4\weights\best.pt, 3.2MB
+
+Validating D:\Gallstone_YOLO11_Project\results\trial_0-4\weights\best.pt...
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 39/39 2.3s/it 1:29
+                   all      0.281      0.847
+Speed: 0.0ms preprocess, 21.7ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\results\trial_0-4
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+val: Fast image access  (ping: 0.10.0 ms, read: 513.4155.9 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 78/78 1.2it/s 1:04
+                   all      0.281      0.847
+Speed: 0.0ms preprocess, 12.5ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\scripts\runs\classify\val-5
+[I 2026-07-20 10:54:16,863] Trial 0 finished with value: 0.2812248170375824 and parameters: {'lr0': 7.49166164968251e-05, 'batch': 16, 'momentum': 0.8967182231636149, 'weight_decay': 0.00039701764916965135}. Best is trial 0 with value: 0.2812248170375824.
+New https://pypi.org/project/ultralytics/8.4.102 available  Update with 'pip install -U ultralytics'
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+engine\trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=32, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=D:\Gallstone_YOLO11_Project\dataset, degrees=0.0, deterministic=True, device=, dfl=1.5, dis=6.0, distill_model=None, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=1, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=224, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0018690366506250522, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolo11n-cls.pt, momentum=0.9022995981838037, mosaic=1.0, multi_scale=0.0, name=trial_1-4, nbs=64, nms=False, opset=None, optimize=False, optimizer=SGD, overlap_mask=True, patience=100, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=D:\Gallstone_YOLO11_Project\results, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=D:\Gallstone_YOLO11_Project\results\trial_1-4, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=classify, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=3.1811230193468797e-05, workers=8, workspace=None
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+Overriding model.yaml nc=80 with nc=7
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+  9                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+ 10                  -1  1    339207  ultralytics.nn.modules.head.Classify         [256, 7]                      
+YOLO11n-cls summary: 86 layers, 1,540,071 parameters, 1,540,071 gradients, 3.3 GFLOPs
+Transferred 234/236 items from pretrained weights
+train: Fast image access  (ping: 0.20.1 ms, read: 261.533.6 MB/s, size: 147.4 KB)
+train: Scanning D:\Gallstone_YOLO11_Project\dataset\train... 5807 images, 0 corrupt: 100% ━━━━━━━━━━━━ 5807/5807  0.0s
+val: Fast image access  (ping: 0.20.1 ms, read: 412.1147.0 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+optimizer: SGD(lr=0.0018690366506250522, momentum=0.9022995981838037) with parameter groups 39 weight(decay=0.0), 40 weight(decay=3.1811230193468797e-05), 40 bias(decay=0.0)
+Image sizes 224 train, 224 val
+Using 0 dataloader workers
+Logging results to D:\Gallstone_YOLO11_Project\results\trial_1-4
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem       loss  Instances       Size
+        1/1         0G      1.854         15        224: 100% ━━━━━━━━━━━━ 182/182 4.5s/it 13:33
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 20/20 2.8s/it 55.3s
+                   all      0.461      0.923
+
+1 epochs completed in 0.242 hours.
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_1-4\weights\last.pt, 3.2MB
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_1-4\weights\best.pt, 3.2MB
+
+Validating D:\Gallstone_YOLO11_Project\results\trial_1-4\weights\best.pt...
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 20/20 2.8s/it 56.5s
+                   all      0.462      0.923
+Speed: 0.0ms preprocess, 8.3ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\results\trial_1-4
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+val: Fast image access  (ping: 0.20.1 ms, read: 325.5141.1 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 78/78 1.6it/s 48.0s
+                   all      0.462      0.923
+Speed: 0.0ms preprocess, 7.8ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\scripts\runs\classify\val-6
+[I 2026-07-20 11:10:42,368] Trial 1 finished with value: 0.4617244303226471 and parameters: {'lr0': 0.0018690366506250522, 'batch': 32, 'momentum': 0.9022995981838037, 'weight_decay': 3.1811230193468797e-05}. Best is trial 1 with value: 0.4617244303226471.
+New https://pypi.org/project/ultralytics/8.4.102 available  Update with 'pip install -U ultralytics'
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+engine\trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=D:\Gallstone_YOLO11_Project\dataset, degrees=0.0, deterministic=True, device=, dfl=1.5, dis=6.0, distill_model=None, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=1, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=224, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=3.573664899201998e-05, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolo11n-cls.pt, momentum=0.9137022864418387, mosaic=1.0, multi_scale=0.0, name=trial_2, nbs=64, nms=False, opset=None, optimize=False, optimizer=SGD, overlap_mask=True, patience=100, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=D:\Gallstone_YOLO11_Project\results, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=D:\Gallstone_YOLO11_Project\results\trial_2, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=classify, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=6.642947720179775e-05, workers=8, workspace=None
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+Overriding model.yaml nc=80 with nc=7
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+  9                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+ 10                  -1  1    339207  ultralytics.nn.modules.head.Classify         [256, 7]                      
+YOLO11n-cls summary: 86 layers, 1,540,071 parameters, 1,540,071 gradients, 3.3 GFLOPs
+Transferred 234/236 items from pretrained weights
+train: Fast image access  (ping: 0.20.0 ms, read: 330.236.6 MB/s, size: 147.4 KB)
+train: Scanning D:\Gallstone_YOLO11_Project\dataset\train... 5807 images, 0 corrupt: 100% ━━━━━━━━━━━━ 5807/5807  0.0s
+val: Fast image access  (ping: 0.20.1 ms, read: 291.366.8 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+optimizer: SGD(lr=3.573664899201998e-05, momentum=0.9137022864418387) with parameter groups 39 weight(decay=0.0), 40 weight(decay=6.642947720179775e-05), 40 bias(decay=0.0)
+Image sizes 224 train, 224 val
+Using 0 dataloader workers
+Logging results to D:\Gallstone_YOLO11_Project\results\trial_2
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem       loss  Instances       Size
+        1/1         0G      1.938         15        224: 100% ━━━━━━━━━━━━ 363/363 1.2s/it 7:14
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 39/39 1.4s/it 55.3s
+                   all      0.283      0.839
+
+1 epochs completed in 0.137 hours.
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_2\weights\last.pt, 3.2MB
+Optimizer stripped from D:\Gallstone_YOLO11_Project\results\trial_2\weights\best.pt, 3.2MB
+
+Validating D:\Gallstone_YOLO11_Project\results\trial_2\weights\best.pt...
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 39/39 1.4s/it 53.7s
+                   all      0.281      0.838
+Speed: 0.0ms preprocess, 8.1ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\results\trial_2
+Ultralytics 8.4.98  Python-3.12.4 torch-2.13.0+cpu CPU (13th Gen Intel Core(TM) i5-1335U)
+YOLO11n-cls summary (fused): 47 layers, 1,534,991 parameters, 0 gradients, 3.2 GFLOPs
+train: D:\Gallstone_YOLO11_Project\dataset\train... found 5807 images in 7 classes  
+val: D:\Gallstone_YOLO11_Project\dataset\valid... found 1241 images in 7 classes  
+test: D:\Gallstone_YOLO11_Project\dataset\test... found 1250 images in 7 classes  
+val: Fast image access  (ping: 0.10.0 ms, read: 536.5116.8 MB/s, size: 150.0 KB)
+val: Scanning D:\Gallstone_YOLO11_Project\dataset\valid... 1241 images, 0 corrupt: 100% ━━━━━━━━━━━━ 1241/1241  0.0s
+               classes   top1_acc   top5_acc: 100% ━━━━━━━━━━━━ 78/78 1.5it/s 51.8s
+                   all      0.281      0.838
+Speed: 0.0ms preprocess, 8.2ms inference, 0.0ms loss, 0.0ms postprocess per image
+Results saved to D:\Gallstone_YOLO11_Project\scripts\runs\classify\val-7
+[I 2026-07-20 11:20:48,027] Trial 2 finished with value: 0.2812248170375824 and parameters: {'lr0': 3.573664899201998e-05, 'batch': 16, 'momentum': 0.9137022864418387, 'weight_decay': 6.642947720179775e-05}. Best is trial 1 with value: 0.4617244303226471.
+
+==================================================
+BEST HYPERPARAMETERS
+==================================================
+lr0: 0.0018690366506250522
+batch: 32
+momentum: 0.9022995981838037
+weight_decay: 3.1811230193468797e-05
+
+Best Top-1 Accuracy: 0.4617244303226471
+==================================================
+
+
+yolo 1 , baysian technique 
+gallbladder recent technique q1 jounel,accuracy,check all paper 
+c
+(venv) PS D:\Gallstone_YOLO11_Project\scripts> c
